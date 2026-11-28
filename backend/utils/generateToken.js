@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken"; // ✅ Import jwt for token generation'
 
 const generateToken = (res, userId) => {
-  const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
+  const token = jwt.sign({ id: userId }, process.env.JWT_SECRET, {
     expiresIn: "30d",
   });
   // Set the token in a cookie

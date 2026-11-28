@@ -1,12 +1,17 @@
-FROM node:18-alpine
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 COPY . .
+RUN npm run build
 
-EXPOSE 3000
+FROM nginx:stable-alpine
+COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /app/dist /usr/share/nginx/html
 
-CMD ["npm", "start"]
+ENV BACKEND_URL=http://backend:5000
+ENV NGINX_ENVSUBST_FILTER=BACKEND_URL
+EXPOSE 80

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import {
   Row,
@@ -20,7 +20,6 @@ function ProductScreen() {
   const { id: productId } = useParams();
   const [qty, setQty] = useState(1);
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const {
     data: product,
     isLoading,
