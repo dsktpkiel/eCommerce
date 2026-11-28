@@ -1,5 +1,11 @@
 # eCommerce
 
+## WIP: Additional Features
+
+- Kubernetes deployment
+- Ansible-based deployment of database changes
+- Web app and API deployment
+
 React/Vite storefront with an Express API and MongoDB. Docker Compose is the simplest local run path. The Azure deployment uses Linux App Service containers, an existing Azure Container Registry (ACR), and MongoDB Atlas or another reachable MongoDB service.
 
 ## Run locally with Docker Compose
