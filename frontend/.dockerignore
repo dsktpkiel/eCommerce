@@ -1,9 +1,5 @@
 node_modules
-npm-debug.log
-.git
-*.log
-*.env
-build
 dist
-coverage
-terraform
+.env*
+*.log
+.git

@@ -9,6 +9,10 @@ terraform {
 
 provider "docker" {}
 
+resource "docker_network" "app" {
+  name = "ecommerce-network"
+}
+
 resource "docker_image" "backend" {
   name = "ecommerce-backend"
   build {
@@ -22,13 +26,20 @@ resource "docker_container" "backend" {
   image = docker_image.backend.latest
 
   ports {
-    internal = 3000
-    external = 3000
+    internal = 5000
+    external = var.backend_port
   }
 
   env = [
-    "NODE_ENV=production"
+    "NODE_ENV=production",
+    "PORT=5000",
+    "MONGO_URI=${var.mongo_uri}",
+    "JWT_SECRET=${var.jwt_secret}"
   ]
+
+  networks_advanced {
+    name = docker_network.app.name
+  }
 }
 
 resource "docker_image" "frontend" {
@@ -44,7 +55,15 @@ resource "docker_container" "frontend" {
   image = docker_image.frontend.latest
 
   ports {
-    internal = 5173
-    external = 5173
+    internal = 80
+    external = var.frontend_port
   }
+
+  env = ["BACKEND_URL=http://ecommerce-backend:5000"]
+
+  networks_advanced {
+    name = docker_network.app.name
+  }
+
+  depends_on = [docker_container.backend]
 }

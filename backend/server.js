@@ -11,8 +11,9 @@ import userRoutes from "./routes/userRoutes.js";
 
 const port = process.env.PORT || 5000;
 
-connectDB();
-// Initialize Express app
+if (!process.env.JWT_SECRET) {
+  throw new Error("JWT_SECRET must be set");
+}
 
 const app = express();
 
@@ -24,8 +25,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 // CORS middleware
-app.use(cors());
-
 app.use(
   cors({
     origin: ["http://localhost:5173"],
@@ -38,11 +37,16 @@ app.get("/", (req, res) => {
   res.send("API is running...");
 });
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 app.use("/api/products", productRoutes);
 app.use("/api/users", userRoutes);
 app.use(notFound);
 app.use(errorHandler);
-app.listen(port, () => {
+await connectDB();
+app.listen(port, "0.0.0.0", () => {
   console.log(`Server running on port ${port}`);
 });
 // Export the app for testing purposes
