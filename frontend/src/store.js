@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { apiSlice } from "./slices/apiSlice";
+import { apiSlice } from "./slices/apiSLice";
 import  cartSliceReducer  from "./slices/cartSlice";
 
 const store = configureStore({
