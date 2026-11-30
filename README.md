@@ -11,13 +11,14 @@ React/Vite storefront with an Express API and MongoDB. Docker Compose is the sim
 ## Run locally with Docker Compose
 
 1. Copy `.env.example` to `.env` and replace both example secrets with long random values. Keep the Mongo username and password alphanumeric because Compose uses them in a MongoDB URI.
-2. Start the stack from the repository root:
+2. To use MongoDB Atlas instead of the local MongoDB container, set `MONGO_URI` in `.env` to the Atlas driver connection string and select the `ecommerce` database in its path. URL-encode reserved characters in the database password. Leave `MONGO_URI` blank to use the local MongoDB container. Atlas must allow the client IP in its project IP access list.
+3. Start the stack from the repository root:
 
    ```sh
    docker compose up --build
    ```
 
-3. Open `http://localhost:8080`. The API is available at `http://localhost:5000`; the frontend proxies `/api` requests to it. MongoDB data persists in the `mongo-data` volume.
+4. Open `http://localhost:8080`. The API is available at `http://localhost:5000`; the frontend proxies `/api` requests to it. MongoDB data persists in the `mongo-data` volume when using the local container.
 
 Stop with `docker compose down`. To remove the local database volume too, use `docker compose down --volumes`.
 
