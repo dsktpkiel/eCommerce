@@ -1,5 +1,10 @@
 # eCommerce
 
+## WIP: Additional Features
+
+- Kubernetes deployment
+- Ansible-based deployment of database changes
+
 React/Vite storefront with an Express API and MongoDB. This repository keeps the local, OCI, and Azure deployment paths separate.
 
 ## Deployment status
