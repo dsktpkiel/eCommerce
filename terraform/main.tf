@@ -16,14 +16,14 @@ resource "docker_network" "app" {
 resource "docker_image" "backend" {
   name = "ecommerce-backend"
   build {
-    path    = "../backend"
+    path       = "../backend"
     dockerfile = "Dockerfile"
   }
 }
 
 resource "docker_container" "backend" {
   name  = "ecommerce-backend"
-  image = docker_image.backend.latest
+  image = docker_image.backend.image_id
 
   ports {
     internal = 5000
@@ -45,14 +45,14 @@ resource "docker_container" "backend" {
 resource "docker_image" "frontend" {
   name = "ecommerce-frontend"
   build {
-    path    = "../frontend"
+    path       = "../frontend"
     dockerfile = "Dockerfile"
   }
 }
 
 resource "docker_container" "frontend" {
   name  = "ecommerce-frontend"
-  image = docker_image.frontend.latest
+  image = docker_image.frontend.image_id
 
   ports {
     internal = 80
