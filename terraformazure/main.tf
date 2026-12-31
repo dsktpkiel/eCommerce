@@ -42,7 +42,7 @@ resource "azurerm_linux_web_app" "backend" {
   }
 
   site_config {
-    always_on                                = true
+    always_on                               = true
     health_check_path                       = "/health"
     container_registry_use_managed_identity = true
     application_stack {
@@ -71,7 +71,7 @@ resource "azurerm_linux_web_app" "frontend" {
   }
 
   site_config {
-    always_on                                = true
+    always_on                               = true
     container_registry_use_managed_identity = true
     application_stack {
       docker_image_name   = "ecommerce-frontend:latest"
